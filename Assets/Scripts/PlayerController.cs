@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,8 +10,10 @@ public class PlayerController : MonoBehaviour
     private float elapsedTime = 0f;
     private float score = 0f;
     public float scoreMultiplier = 10f;
+
     public UIDocument uiDocument;
     private Label scoreText;
+    private Button restartButton;
 
     Rigidbody2D rb;
     public GameObject boosterFlame;
@@ -21,6 +24,10 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
+
+        restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
+        restartButton.clicked += ReloadScene;
+        restartButton.style.display = DisplayStyle.None;
     }
 
     // Update is called once per frame
@@ -70,6 +77,14 @@ public class PlayerController : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         Instantiate(explosionEffect, transform.position, transform.rotation);
+        // makes it visible and allows it to occupy space in the UI layout
+        // "display it using standard flexible layout behavior
+        restartButton.style.display = DisplayStyle.Flex;
         Destroy(gameObject);
+    }
+
+    void ReloadScene()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
