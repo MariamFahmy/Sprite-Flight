@@ -9,6 +9,7 @@ public class Obstacle : MonoBehaviour
     public float MAX_SPIN_SPEED = 10f;
 
     Rigidbody2D rb;
+    public GameObject bounceEffectPrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,5 +30,13 @@ public class Obstacle : MonoBehaviour
     void Update()
     {
 
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Vector2 contactPoint = collision.GetContact(0).point;
+        GameObject bounceEffect = Instantiate(bounceEffectPrefab, contactPoint, Quaternion.identity);
+        // Destroy after 1 second
+        Destroy(bounceEffect, 1f);
     }
 }

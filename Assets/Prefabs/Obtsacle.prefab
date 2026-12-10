@@ -191,3 +191,5 @@ MonoBehaviour:
   MAX_SIZE: 2
   MIN_SPEED: 50
   MAX_SPEED: 150
+  MAX_SPIN_SPEED: 10
+  bounceEffectPrefab: {fileID: 8241029524535656366, guid: 66488d156aaff204e90064924fe4c6f8, type: 3}
